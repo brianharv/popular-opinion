@@ -1,6 +1,9 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { CountdownCircleTimer } from 'react-countdown-circle-timer';
 import './style.css';
+
+type Countdown = { deadline: number; duration?: number };
+type ScreenTimer<T = Countdown | undefined> = { screenKey: string; timer: T };
 
 export function HeaderTimer({
   screenKey,
@@ -11,39 +14,53 @@ export function HeaderTimer({
 }: {
   screenKey: string;
   transition: 'turn' | 'results' | 'duplicate';
-  timer?: { deadline: number; duration?: number };
+  timer?: Countdown;
   online: boolean;
   offset: number;
 }) {
-  const deadline = timer?.deadline;
-  const duration = timer?.duration;
-  const [current, setCurrent] = useState({ screenKey, deadline, duration });
-  const [previous, setPrevious] = useState<typeof current>();
-  if (current.screenKey !== screenKey) {
-    setPrevious(current.deadline === undefined ? undefined : current);
-    setCurrent({ screenKey, deadline, duration });
-  } else if (current.deadline !== deadline || current.duration !== duration) {
-    setCurrent({ screenKey, deadline, duration });
-  }
+  const lastScreen = useRef<ScreenTimer>({ screenKey, timer });
+  const [fade, setFade] = useState<{
+    screenKey: string;
+    outgoing?: ScreenTimer<Countdown>;
+  }>();
+
+  useLayoutEffect(() => {
+    const previous = lastScreen.current;
+    lastScreen.current = { screenKey, timer };
+    if (previous.screenKey === screenKey) return;
+
+    setFade(
+      previous.timer?.duration
+        ? {
+            screenKey,
+            outgoing: { screenKey: previous.screenKey, timer: previous.timer }
+          }
+        : undefined
+    );
+  }, [screenKey, timer]);
+
+  const outgoing = fade?.screenKey === screenKey ? fade.outgoing : undefined;
 
   return (
     <div className='header-timer' data-transition={transition}>
-      {previous?.deadline !== undefined && (
+      {outgoing && (
         <Timer
-          key={`${previous.screenKey}:${previous.deadline}:${online}`}
-          deadline={previous.deadline}
-          duration={previous.duration}
+          key={`${outgoing.screenKey}:${outgoing.timer.deadline}:${online}`}
+          {...outgoing.timer}
           offset={offset}
-          leaving
+          onFadeEnd={() => {
+            setFade((current) =>
+              current?.outgoing === outgoing ? { screenKey } : current
+            );
+          }}
         />
       )}
-      {deadline !== undefined && (
+      {timer && (
         <Timer
-          key={`${screenKey}:${deadline}:${online}`}
-          deadline={deadline}
-          duration={duration}
+          key={`${screenKey}:${timer.deadline}:${online}`}
+          {...timer}
           offset={offset}
-          enteringAfterFade={previous !== undefined}
+          enteringAfterFade={fade?.screenKey === screenKey}
         />
       )}
     </div>
@@ -54,13 +71,13 @@ function Timer({
   deadline,
   duration,
   offset,
-  leaving = false,
+  onFadeEnd,
   enteringAfterFade = false
 }: {
   deadline: number;
   duration?: number;
   offset: number;
-  leaving?: boolean;
+  onFadeEnd?: () => void;
   enteringAfterFade?: boolean;
 }) {
   if (!duration) return null;
@@ -71,9 +88,15 @@ function Timer({
   );
   return (
     <div
-      className={leaving ? 'leaving-timer' : 'timer'}
+      className={onFadeEnd ? 'leaving-timer' : 'timer'}
       data-after-fade={enteringAfterFade || undefined}
-      aria-hidden={leaving || undefined}
+      aria-hidden={onFadeEnd ? true : undefined}
+      onAnimationEnd={
+        onFadeEnd &&
+        ((event) => {
+          if (event.target === event.currentTarget) onFadeEnd();
+        })
+      }
     >
       <CountdownCircleTimer
         isPlaying={remaining > 0}

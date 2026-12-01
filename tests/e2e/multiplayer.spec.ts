@@ -416,9 +416,15 @@ test('waiting hints wrap in order and keep their place when the prompt appears',
   expect(await waitingCard.evaluate(card => card.getBoundingClientRect().top)).toBe(waitingCardTop)
   showPhase('answering')
   await expect(waitingCard.getByRole('heading', { name: '“What’s the best vacation destination?”' })).toBeVisible()
+  const headerTimer = page.locator('.header-timer')
+  await expect(headerTimer.locator('.timer')).toHaveCSS('animation-name', 'timer-enter-after-fade')
+  await expect(headerTimer.locator('.leaving-timer')).toHaveCount(0)
   await expect(visibleHint).toContainText('Provided there is enough time')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   showPhase('response')
   await expect(hint).toHaveCount(0)
+  await expect(headerTimer.locator('.timer')).toHaveCSS('animation-name', 'none')
+  await expect(headerTimer.locator('.leaving-timer')).toHaveCount(0)
 })
 
 test('the waiting room reserves space for all twelve seats', async ({ page, request }) => {

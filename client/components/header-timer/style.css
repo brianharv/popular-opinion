@@ -19,12 +19,11 @@
   inset: 0;
 }
 
-.leaving-timer {
-  display: none;
+.header-timer .leaving-timer {
+  animation: timer-leave calc(var(--timer-transition-time) / 2) ease-in-out both;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-
   .header-timer .timer {
     animation: timer-enter var(--timer-transition-time) ease-in-out both;
   }
@@ -32,10 +31,12 @@
   .header-timer .timer[data-after-fade] {
     animation-name: timer-enter-after-fade;
   }
+}
 
+@media (prefers-reduced-motion: reduce) {
   .header-timer .leaving-timer {
-    display: block;
-    animation: timer-leave var(--timer-transition-time) ease-in-out both;
+    visibility: hidden;
+    animation-duration: 0s;
   }
 }
 
@@ -62,7 +63,6 @@
   0% {
     opacity: 1;
   }
-  50%,
   100% {
     opacity: 0;
   }

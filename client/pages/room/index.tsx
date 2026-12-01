@@ -1,5 +1,6 @@
 import { useCallback, useId, useRef } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
+import type { Phase, RoomView } from '../../../shared/protocol';
 import { ConnectingToRoom } from '../../components/connecting-to-room';
 import { HeaderTimer } from '../../components/header-timer';
 import { RoomCode } from '../../components/room-code';
@@ -8,6 +9,24 @@ import { Turn } from '../../components/turn';
 import { WaitingHints } from '../../components/waiting-hints';
 import { useRoomConnection } from '../../hooks/use-room-connection';
 import './style.css';
+
+const countdownPhases = new Set<Phase>([
+  'answering',
+  'response',
+  'voting',
+  'scoring'
+]);
+
+function getRoomTimer(view?: RoomView) {
+  if (!view) return undefined;
+  if (view.previewWait) return view.previewWait;
+
+  const { phase, deadline, phaseDuration, duplicateReview } = view;
+  if (deadline === undefined) return undefined;
+  if (!countdownPhases.has(phase) && !duplicateReview) return undefined;
+
+  return { deadline, duration: phaseDuration };
+}
 
 export function Room() {
   const { code = '' } = useParams();
@@ -32,20 +51,11 @@ export function Room() {
   }
 
   const connecting = !online && !error;
-  const timer =
-    view?.previewWait ??
-    (view?.deadline !== undefined &&
-    (view.phase === 'answering' ||
-      view.phase === 'response' ||
-      view.phase === 'voting' ||
-      view.phase === 'scoring' ||
-      view.duplicateReview)
-      ? { deadline: view.deadline, duration: view.phaseDuration }
-      : undefined);
+  const timer = getRoomTimer(view);
   const screen = view?.previewWait ? 'preview-wait' : view?.phase;
-  const isWaiting =
-    view &&
-    (view.previewWait ||
+  const showWaitingHints =
+    view !== undefined &&
+    (view.previewWait !== undefined ||
       (view.phase === 'answering' && view.you !== view.answeringId));
   const screenKey = `${view?.turnId ?? 'room'}:${screen}`;
   return (
@@ -112,7 +122,7 @@ export function Room() {
           offset={offset}
         />
       )}
-      {isWaiting && <WaitingHints key={view.turnId} />}
+      {showWaitingHints && <WaitingHints key={view.turnId} />}
       {view &&
         view.hostId === view.you &&
         view.phase !== 'lobby' &&

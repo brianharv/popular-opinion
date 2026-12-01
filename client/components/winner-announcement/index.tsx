@@ -1,23 +1,20 @@
-import { useEffect, useId, useRef } from 'react';
+import { useId, useLayoutEffect, useRef } from 'react';
+import { useTimedVisibility } from '../../hooks/use-timed-visibility';
 import './style.css';
 
 export function WinnerAnnouncement({ name }: { name: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
+  const visible = useTimedVisibility('winner', { delay: 3000, duration: 3000 });
 
-  useEffect(() => {
-    const modal = dialog.current!;
-    let dismiss: ReturnType<typeof setTimeout> | undefined;
-    const show = setTimeout(() => {
-      modal.showModal();
-      dismiss = setTimeout(() => modal.close(), 3000);
-    }, 3000);
-    return () => {
-      clearTimeout(show);
-      clearTimeout(dismiss);
-      modal.close();
-    };
-  }, []);
+  useLayoutEffect(() => {
+    const modal = dialog.current;
+    if (!visible || !modal) return;
+    modal.showModal();
+    return () => modal.close();
+  }, [visible]);
+
+  if (!visible) return null;
 
   return (
     <dialog

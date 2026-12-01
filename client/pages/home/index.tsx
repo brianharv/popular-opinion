@@ -1,25 +1,21 @@
-import { useEffect, useId, useState, type FormEvent } from 'react';
+import { useId, useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import type { Credential } from '../../../shared/protocol';
+import { useTimedVisibility } from '../../hooks/use-timed-visibility';
 import { readSeatToken, seatKey } from '../../seat-storage';
 import './style.css';
 
 export function Home() {
   const navigate = useNavigate();
   const { state, key } = useLocation();
-  const [dismissedToast, setDismissedToast] = useState<string>();
-  const showGameEndedToast =
-    state?.gameEnded === true && dismissedToast !== key;
+  const showGameEndedToast = useTimedVisibility(
+    state?.gameEnded === true ? key : undefined,
+    { duration: 3000 }
+  );
   const [mode, setMode] = useState<'create' | 'join'>();
   const [error, setError] = useState<{ message: string; field?: 'name' }>();
   const joinErrorId = useId();
   const [busy, setBusy] = useState(false);
-
-  useEffect(() => {
-    if (!showGameEndedToast) return;
-    const timeout = setTimeout(() => setDismissedToast(key), 3000);
-    return () => clearTimeout(timeout);
-  }, [key, showGameEndedToast]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

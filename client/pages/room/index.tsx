@@ -34,7 +34,10 @@ export function Room() {
   const onEnded = useCallback(() => {
     navigate('/', { replace: true, state: { gameEnded: true } });
   }, [navigate]);
-  const { view, error, online, offset, send, endMatch } = useRoomConnection(code, onEnded);
+  const { view, error, online, offset, send, endMatch } = useRoomConnection(
+    code,
+    onEnded
+  );
   const endGameDialog = useRef<HTMLDialogElement>(null);
   const endGameTitle = useId();
 

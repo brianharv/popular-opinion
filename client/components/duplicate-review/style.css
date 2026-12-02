@@ -20,8 +20,3 @@
   display: flex;
   gap: 0.75rem;
 }
-
-.duplicate-vote-actions button.outline[aria-pressed='true'] {
-  background: var(--blueberry);
-  color: #fff;
-}

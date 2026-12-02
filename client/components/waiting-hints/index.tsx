@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import infoIcon from '../../assets/win95-info.png';
 import './style.css';
 
 const hints = [
@@ -43,7 +44,7 @@ export function WaitingHints() {
       >
         <img
           className='hint-icon'
-          src={new URL('../../assets/win95-info.png', import.meta.url).href}
+          src={infoIcon}
           alt=''
         />
         <span className='hint-copy'>

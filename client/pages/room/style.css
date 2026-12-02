@@ -52,17 +52,10 @@ main:has(.round-preview, .hint-carousel) {
 .end-game-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
-}
-
-.confirm-end-game {
-  background: var(--strawberry);
-  border-color: var(--strawberry);
-  color: #fff;
+  justify-content: space-evenly;
 }
 
 @media (hover: hover) {
-
   .top a:not(.home-action):hover {
     color: #fff;
   }

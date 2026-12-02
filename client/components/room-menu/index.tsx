@@ -1,5 +1,8 @@
 import { useId, useRef } from 'react';
 import { RoomCode } from '../room-code';
+import { Button } from '../button';
+import settingsIcon from '../../assets/win95-settings.png';
+import closeIcon from '../../assets/win95-x.svg';
 import './style.css';
 
 export function RoomMenu({
@@ -29,7 +32,7 @@ export function RoomMenu({
         onClick={() => dialog.current?.showModal()}
       >
         <img
-          src={new URL('../../assets/win95-settings.png', import.meta.url).href}
+          src={settingsIcon}
           width='24'
           height='24'
           alt=''
@@ -45,17 +48,17 @@ export function RoomMenu({
         {error && <p role='alert'>{error}</p>}
         <form method='dialog' className='room-menu-actions'>
           {endGame ? (
-            <button type='button' disabled={!online} onClick={endGame}>
+            <Button disabled={!online} onClick={endGame}>
               End Game
-            </button>
+            </Button>
           ) : (
-            <button type='button' onClick={leaveGame}>
+            <Button onClick={leaveGame}>
               Leave Game
-            </button>
+            </Button>
           )}
           <button className='room-menu-close' aria-label='Close' autoFocus>
             <img
-              src={new URL('../../assets/win95-x.svg', import.meta.url).href}
+              src={closeIcon}
               alt=''
             />
           </button>

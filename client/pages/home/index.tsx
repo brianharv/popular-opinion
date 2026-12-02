@@ -1,8 +1,12 @@
 import { useId, useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import type { Credential } from '../../../shared/protocol';
+import joystickIcon from '../../assets/win95-joystick.png';
+import networkIcon from '../../assets/win95-network.png';
+import helpBookIcon from '../../assets/win95-helpbook.png';
 import { useTimedVisibility } from '../../hooks/use-timed-visibility';
 import { readSeatToken, seatKey } from '../../seat-storage';
+import { Button } from '../../components/button';
 import './style.css';
 
 export function Home() {
@@ -122,9 +126,9 @@ export function Home() {
                   {error.message}
                 </small>
               )}
-              <button disabled={busy}>
+              <Button type='submit' disabled={busy}>
                 {mode === 'create' ? 'Create room' : 'Join room'}
-              </button>
+              </Button>
             </form>
           )}
           {error && !error.field && (
@@ -144,11 +148,7 @@ export function Home() {
               setError(undefined);
             }}
           >
-            <img
-              className='action-icon'
-              src={new URL('../../assets/win95-joystick.png', import.meta.url).href}
-              alt=''
-            />
+            <img className='action-icon' src={joystickIcon} alt='' />
             <span className='action-label'>Create Game</span>
           </button>
           <button
@@ -159,19 +159,11 @@ export function Home() {
               setError(undefined);
             }}
           >
-            <img
-              className='action-icon'
-              src={new URL('../../assets/win95-network.png', import.meta.url).href}
-              alt=''
-            />
+            <img className='action-icon' src={networkIcon} alt='' />
             <span className='action-label'>Join Game</span>
           </button>
           <Link className='home-action' to='/how-to-play'>
-            <img
-              className='action-icon'
-              src={new URL('../../assets/win95-helpbook.png', import.meta.url).href}
-              alt=''
-            />
+            <img className='action-icon' src={helpBookIcon} alt='' />
             <span className='action-label'>How to Play</span>
           </Link>
         </div>

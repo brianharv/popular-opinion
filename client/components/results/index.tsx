@@ -2,6 +2,7 @@ import type { Result, RoomView } from '../../../shared/protocol';
 import { PersonaCard } from '../persona-card';
 import { Standings } from '../standings';
 import { WinnerAnnouncement } from '../winner-announcement';
+import { Button } from '../button';
 import './style.css';
 
 export function Results({ view, result, progress, online, offset, endGame, leaveGame }: {
@@ -75,13 +76,12 @@ export function Results({ view, result, progress, online, offset, endGame, leave
       />
       {phase === 'complete' && (
         <div className='horizontal-center'>
-          <button
-            type='button'
+          <Button
             disabled={Boolean(endGame) && !online}
             onClick={endGame ?? leaveGame}
           >
             {endGame ? 'End Game' : 'Leave Game'}
-          </button>
+          </Button>
         </div>
       )}
     </section>

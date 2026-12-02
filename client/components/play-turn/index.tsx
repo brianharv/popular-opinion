@@ -2,7 +2,9 @@ import type { Action, RoomView } from '../../../shared/protocol';
 import { useState, type FormEvent } from 'react';
 import { PersonaCard } from '../persona-card';
 import { DuplicateFlag } from '../duplicate-flag';
+import { VoteButton } from '../vote-button';
 import { quote } from '../../quote';
+import { Button } from '../button';
 import './style.css';
 
 export function PlayTurn({ view, progress, online, send }: {
@@ -82,9 +84,8 @@ export function PlayTurn({ view, progress, online, send }: {
               </h2>
             )}
           </div>
-          <button
-            type='button'
-            className='change-response'
+          <Button
+            variant='link'
             onClick={() => {
               if (
                 showSubmission.type === 'support' ||
@@ -97,7 +98,7 @@ export function PlayTurn({ view, progress, online, send }: {
             }}
           >
             Change your mind?
-          </button>
+          </Button>
         </div>
       )}
       {!showSubmission &&
@@ -152,9 +153,9 @@ export function PlayTurn({ view, progress, online, send }: {
                 />
               </label>
             )}
-            <button disabled={!online}>
+            <Button type='submit' disabled={!online}>
               {phase === 'answering' ? 'Submit answer' : 'Submit response'}
-            </button>
+            </Button>
           </form>
         )}
       {phase === 'voting' && (
@@ -190,10 +191,10 @@ export function PlayTurn({ view, progress, online, send }: {
                   )}
                 </span>
                 {view.vote && !entry.disqualified && (
-                  <button
+                  <VoteButton
                     disabled={!online || view.vote === entry.id}
-                    aria-label={`Vote for ${entry.text}`}
-                    aria-pressed={view.vote === entry.id}
+                    label={`Vote for ${entry.text}`}
+                    pressed={view.vote === entry.id}
                     onClick={() =>
                       send({ type: 'vote', phase, answerId: entry.id })
                     }
@@ -203,7 +204,7 @@ export function PlayTurn({ view, progress, online, send }: {
                     ) : (
                       'Vote'
                     )}
-                  </button>
+                  </VoteButton>
                 )}
               </li>
             ))}

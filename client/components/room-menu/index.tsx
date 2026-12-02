@@ -1,7 +1,7 @@
 import { useId, useRef } from 'react';
 import { RoomCode } from '../room-code';
 import { Button } from '../button';
-import settingsIcon from '../../assets/win95-settings.png';
+import settingsIcon from '../../assets/win98-settings-icon.png';
 import closeIcon from '../../assets/win95-x.svg';
 import './style.css';
 
@@ -31,12 +31,7 @@ export function RoomMenu({
         aria-controls={dialogId}
         onClick={() => dialog.current?.showModal()}
       >
-        <img
-          src={settingsIcon}
-          width='24'
-          height='24'
-          alt=''
-        />
+        <img src={settingsIcon} width='24' height='24' alt='' />
       </button>
       <dialog
         ref={dialog}
@@ -52,15 +47,10 @@ export function RoomMenu({
               End Game
             </Button>
           ) : (
-            <Button onClick={leaveGame}>
-              Leave Game
-            </Button>
+            <Button onClick={leaveGame}>Leave Game</Button>
           )}
           <button className='room-menu-close' aria-label='Close' autoFocus>
-            <img
-              src={closeIcon}
-              alt=''
-            />
+            <img src={closeIcon} alt='' />
           </button>
         </form>
       </dialog>

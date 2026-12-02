@@ -1,0 +1,16 @@
+.vote-button {
+  flex: 0 0 6rem;
+  min-height: 44px;
+  padding-inline: 0.35rem;
+  white-space: nowrap;
+  background: #e4e4e4;
+}
+
+.vote-button[aria-pressed='true'] {
+  background: var(--lime);
+  border-color: var(--ink);
+  color: var(--ink);
+  font-size: 1.25rem;
+  line-height: 1;
+  opacity: 1;
+}

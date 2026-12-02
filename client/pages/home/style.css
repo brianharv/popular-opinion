@@ -169,3 +169,14 @@
     border-color: var(--blueberry);
   }
 }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-action {
+    transition:
+      color 140ms ease,
+      background-color 140ms ease,
+      border-color 140ms ease,
+      box-shadow 140ms ease,
+      filter 140ms ease;
+  }
+}

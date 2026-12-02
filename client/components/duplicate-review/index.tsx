@@ -1,5 +1,6 @@
 import type { Action, RoomView } from '../../../shared/protocol';
 import { quote } from '../../quote';
+import { VoteButton } from '../vote-button';
 import './style.css';
 
 export function DuplicateReview({ entries, review, progress, online, send }: {
@@ -27,10 +28,8 @@ export function DuplicateReview({ entries, review, progress, online, send }: {
         </p>
       ) : eligible ? (
         <div className='duplicate-vote-actions'>
-          <button
-            type='button'
-            className='outline'
-            aria-pressed={ballot === true}
+          <VoteButton
+            pressed={ballot === true}
             disabled={!online}
             onClick={() =>
               send({
@@ -41,11 +40,9 @@ export function DuplicateReview({ entries, review, progress, online, send }: {
             }
           >
             Yes
-          </button>
-          <button
-            type='button'
-            className='outline'
-            aria-pressed={ballot === false}
+          </VoteButton>
+          <VoteButton
+            pressed={ballot === false}
             disabled={!online}
             onClick={() =>
               send({
@@ -56,7 +53,7 @@ export function DuplicateReview({ entries, review, progress, online, send }: {
             }
           >
             No
-          </button>
+          </VoteButton>
         </div>
       ) : (
         <p>You’re spectating because one of your answers was flagged.</p>

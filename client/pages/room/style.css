@@ -55,12 +55,6 @@ main:has(.round-preview, .hint-carousel) {
   justify-content: space-evenly;
 }
 
-.confirm-end-game {
-  background: var(--strawberry);
-  border-color: var(--strawberry);
-  color: #fff;
-}
-
 @media (hover: hover) {
   .top a:not(.home-action):hover {
     color: #fff;

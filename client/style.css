@@ -155,7 +155,7 @@ dialog.card > h2 {
   color: var(--muted);
 }
 
-a {
+a:not(.home-action) {
   color: var(--blueberry);
   font-weight: 650;
   text-underline-offset: 0.2em;
@@ -179,7 +179,7 @@ button {
   cursor: pointer;
 }
 
-button.outline {
+button:is(.outline, [data-variant='outline'], [data-variant='danger-outline']) {
   background: transparent;
   color: var(--blueberry);
   border-color: #6484a2;
@@ -254,7 +254,7 @@ input:not([type='radio'], [type='checkbox']) {
 
 button:enabled:not(
     .home-action,
-    .change-response,
+    [data-variant='link'],
     .copy-code,
     .room-menu-close
   ):active {
@@ -363,7 +363,7 @@ li {
 
   button:enabled:not(
       .home-action,
-      .change-response,
+      [data-variant='link'],
       .copy-code,
       .room-menu-close
     ):hover:not(:active) {
@@ -371,9 +371,8 @@ li {
     box-shadow: 2px 2px #19375480;
   }
 
-  button.outline:enabled:not(
+  button:is(.outline, [data-variant='outline']):enabled:not(
       [aria-pressed='true'],
-      .report-duplicates,
       .copy-code
     ):hover:not(:active) {
     background: #e7eff8;
@@ -383,8 +382,8 @@ li {
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  a,
-  button {
+  a:not(.home-action),
+  button:not(.home-action) {
     transition:
       color 140ms ease,
       background-color 140ms ease,

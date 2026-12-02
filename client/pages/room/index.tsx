@@ -8,6 +8,7 @@ import { RoomMenu } from '../../components/room-menu';
 import { Turn } from '../../components/turn';
 import { WaitingHints } from '../../components/waiting-hints';
 import { useRoomConnection } from '../../hooks/use-room-connection';
+import { Button } from '../../components/button';
 import './style.css';
 
 const countdownPhases = new Set<Phase>([
@@ -139,17 +140,16 @@ export function Room() {
               End the game for everyone?
             </h2>
             <form method='dialog' className='end-game-actions'>
-              <button className='outline' autoFocus>
+              <Button type='submit' variant='outline' autoFocus>
                 Cancel
-              </button>
-              <button
-                type='button'
-                className='confirm-end-game'
+              </Button>
+              <Button
+                variant='danger'
                 disabled={!online}
                 onClick={endGame}
               >
                 End Game
-              </button>
+              </Button>
             </form>
           </dialog>
         )}

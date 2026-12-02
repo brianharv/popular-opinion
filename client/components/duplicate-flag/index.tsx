@@ -1,6 +1,7 @@
 import { useId, useRef, useState } from 'react';
 import type { Action, RoomView } from '../../../shared/protocol';
 import { quote } from '../../quote';
+import { Button } from '../button';
 import './style.css';
 
 export function DuplicateFlag({
@@ -20,14 +21,13 @@ export function DuplicateFlag({
     entries.some((entry) => selected.includes(entry.id) && !entry.disqualified);
   return (
     <>
-      <button
-        type='button'
-        className='outline report-duplicates'
+      <Button
+        variant='danger-outline'
         disabled={!online}
         onClick={() => dialog.current?.showModal()}
       >
         Report Duplicates
-      </button>
+      </Button>
       <dialog
         ref={dialog}
         onClose={() => setSelected([])}
@@ -75,14 +75,13 @@ export function DuplicateFlag({
               </span>
             </label>
           ))}
-          <button disabled={!online || !canSubmit}>Submit flag</button>
-          <button
-            type='button'
-            className='outline'
+          <Button type='submit' disabled={!online || !canSubmit}>Submit flag</Button>
+          <Button
+            variant='outline'
             onClick={() => dialog.current?.close()}
           >
             Cancel
-          </button>
+          </Button>
         </form>
       </dialog>
     </>

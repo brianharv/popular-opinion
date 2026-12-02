@@ -1,0 +1,47 @@
+button[data-variant='success']:enabled {
+  background: var(--success-fill);
+  border-color: var(--success-ink);
+  color: var(--success-ink);
+}
+
+button[data-variant='success']:disabled {
+  background: #eeebe8;
+  color: var(--muted);
+  border-color: var(--edge);
+  box-shadow: none;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+button[data-variant='danger'] {
+  background: var(--strawberry);
+  border-color: var(--strawberry);
+  color: #fff;
+}
+
+button[data-variant='danger-outline'] {
+  color: var(--strawberry);
+  border-color: var(--strawberry);
+}
+
+button[data-variant='link'] {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--blueberry);
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (hover: hover) {
+  button[data-variant='danger-outline']:enabled:hover {
+    background: #fbeef1;
+    border-color: var(--strawberry);
+  }
+
+  button[data-variant='link']:enabled:hover {
+    color: var(--grape);
+  }
+}

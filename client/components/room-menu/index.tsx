@@ -1,5 +1,6 @@
 import { useId, useRef } from 'react';
 import { RoomCode } from '../room-code';
+import { Button } from '../button';
 import './style.css';
 
 export function RoomMenu({
@@ -45,13 +46,13 @@ export function RoomMenu({
         {error && <p role='alert'>{error}</p>}
         <form method='dialog' className='room-menu-actions'>
           {endGame ? (
-            <button type='button' disabled={!online} onClick={endGame}>
+            <Button disabled={!online} onClick={endGame}>
               End Game
-            </button>
+            </Button>
           ) : (
-            <button type='button' onClick={leaveGame}>
+            <Button onClick={leaveGame}>
               Leave Game
-            </button>
+            </Button>
           )}
           <button className='room-menu-close' aria-label='Close' autoFocus>
             <img

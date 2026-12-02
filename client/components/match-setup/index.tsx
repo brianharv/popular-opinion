@@ -1,6 +1,7 @@
 import { useId, useState, type FormEvent } from 'react';
 import { pointOptions, roundOptions } from '../../../shared/match-options';
 import type { MatchFormat } from '../../../shared/protocol';
+import { Button } from '../button';
 import './style.css';
 
 export function MatchSetup({
@@ -74,13 +75,15 @@ export function MatchSetup({
           </select>
         </label>
       )}
-      <button
+      <Button
+        type='submit'
+        variant='success'
         className='start-game'
         disabled={Boolean(startHint)}
         aria-describedby={startHint ? hintId : undefined}
       >
         Start game
-      </button>
+      </Button>
       <small id={hintId} className='start-hint' role='status'>
         {startHint}
       </small>

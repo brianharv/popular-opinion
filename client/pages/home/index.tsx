@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router';
 import type { Credential } from '../../../shared/protocol';
 import { useTimedVisibility } from '../../hooks/use-timed-visibility';
 import { readSeatToken, seatKey } from '../../seat-storage';
+import { Button } from '../../components/button';
 import './style.css';
 
 export function Home() {
@@ -122,9 +123,9 @@ export function Home() {
                   {error.message}
                 </small>
               )}
-              <button disabled={busy}>
+              <Button type='submit' disabled={busy}>
                 {mode === 'create' ? 'Create room' : 'Join room'}
-              </button>
+              </Button>
             </form>
           )}
           {error && !error.field && (

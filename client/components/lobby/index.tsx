@@ -2,9 +2,14 @@ import type { Action, RoomView } from '../../../shared/protocol';
 import type { CSSProperties } from 'react';
 import { maximumPlayers, minimumPlayers } from '../../../shared/match-options';
 import { MatchSetup } from '../match-setup';
+import personIcon from '../../assets/win98-person.png';
 import './style.css';
 
-export function Lobby({ view, online, send }: {
+export function Lobby({
+  view,
+  online,
+  send
+}: {
   view: RoomView;
   online: boolean;
   send: (action: Action) => boolean;
@@ -58,7 +63,7 @@ function YouIcon() {
   return (
     <img
       className='you-icon'
-      src={new URL('../../assets/win98-person.png', import.meta.url).href}
+      src={personIcon}
       alt='You'
     />
   );

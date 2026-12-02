@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import infoIcon from '../../assets/win95-info.png';
+import infoIcon from '../../assets/win95-lightbulb.png';
 import './style.css';
 
 const hints = [
@@ -42,11 +42,7 @@ export function WaitingHints() {
           setLeaving(false);
         }}
       >
-        <img
-          className='hint-icon'
-          src={infoIcon}
-          alt=''
-        />
+        <img className='hint-icon' src={infoIcon} alt='' />
         <span className='hint-copy'>
           {hints.map((hint) => (
             <span key={hint} className='hint-size-sample' aria-hidden='true'>
